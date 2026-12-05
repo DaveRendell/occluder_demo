@@ -1,8 +1,5 @@
-mod renderer;
-mod screen;
-
+use occluder_test::{renderer, screen::Screen};
 use raylib::prelude::*;
-use screen::Screen;
 
 const WIDTH: isize = 4 * 256;
 const HEIGHT: isize = 4 * 144;
@@ -24,13 +21,11 @@ fn main() {
     let mut texture = rl
         .load_texture_from_image(&thread, &image)
         .unwrap();
-
     
     while !rl.window_should_close() {
-        let mut screen = Screen::new(256, 144);
-        renderer::render(&mut screen, (rl.get_mouse_x() / 4).try_into().unwrap(), (rl.get_mouse_y() / 4).try_into().unwrap());
+        let pixels = renderer::render((rl.get_mouse_x() / 4).try_into().unwrap(), (rl.get_mouse_y() / 4).try_into().unwrap());
 
-        texture.update_texture(&screen.pixels).unwrap();
+        texture.update_texture(&pixels).unwrap();
 
         let mut d = rl.begin_drawing(&thread);
         d.clear_background(Color::BLACK);

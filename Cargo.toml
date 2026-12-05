@@ -1,7 +1,13 @@
+[lib]
+crate-type = ["cdylib", "rlib"]
+
 [package]
 name = "occluder_test"
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
+[target.'cfg(target_arch="x86_64")'.dependencies]
 raylib = { version = "6.0.0", features = ["SUPPORT_IMAGE_GENERATION"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"

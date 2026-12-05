@@ -1,0 +1,7 @@
+#game_screen {
+    background-color: black;
+    scale: 2;
+    display: block;
+    margin: 0 auto;
+    margin-top: 144px;
+}

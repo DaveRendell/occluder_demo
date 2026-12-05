@@ -73,35 +73,8 @@ impl Segment {
     }
 }
 
-pub fn render(screen: &mut Screen, mouse_x: isize, mouse_y: isize) {
-    // for y in 0..height {
-    //     for x in 0..width {
-    //         let i = (y * width + x) * 4;
-
-    //         pixels[i] = (x * 255 / width) as u8;
-    //         pixels[i + 1] = (y * 255 / width) as u8;
-    //         pixels[i + 2] = 128;
-    //         pixels[i + 3] = 255;
-    //     }
-    // }
-    // draw_box(screen, Point { x: 20, y: 25 }, 30, 35, [0xff, 0, 0, 0xff]);
-    // draw_circle(screen, Point { x: 360, y: 80 }, 60, [0, 0, 0xff, 0xff]);
-    // draw_triangle(screen, Point { x: 120, y: 120 }, Point { x: 140, y: 140 }, Point { x: 160, y: 110 }, [0, 0xff, 0, 0xff]);
-    
-    
-    // let a = Point { x: 55, y: 130};
-    // let b = Point { x: 160, y: 20};
-    // let o = Point { x: 0, y: 0 };
-    // let d = Point { x: 3, y: 1};
-    
-    // draw_line(screen, &a, &b, [0xff, 0xff, 0, 0xff]);
-    // let intersect = get_intersection(&a, &b, &o, &d);
-
-    // match intersect {
-    //     None => println!("No intersect"),
-    //     Some(point) => draw_line(screen, &o, &point, [0xff, 0, 0, 0xff]),
-    // }
-
+pub fn render(mouse_x: isize, mouse_y: isize) -> Vec<u8> {
+    let screen = &mut Screen::new(256, 144);
     let segments = [
         Segment { a: Point { x: 20, y: 20 }, b: Point { x: 40, y: 20 } },
         Segment { a: Point { x: 20, y: 40 }, b: Point { x: 40, y: 40 } },
@@ -119,23 +92,14 @@ pub fn render(screen: &mut Screen, mouse_x: isize, mouse_y: isize) {
         Segment { a: Point { x: 120, y: 40 }, b: Point { x: 120, y: 20 } },
     ];
 
-    // let origin = Point { x: 71, y: 80 };
-
-    // let triangles = cast_light(&origin, &segments, 50);
-    // let mut i = 0;
-    // for [a, b, c] in triangles {
-    //     let colour = if i % 2 == 0 { [0xff, 0, 0, 0x7f] } else { [0, 0xff, 0, 0x7f] };
-    //     draw_triangle(screen, a, b, c, colour);
-
-    //     i += 1
-    // }
-
     let origin = Point { x: mouse_x, y: mouse_y };
     cast_light(screen, origin, 60, &segments, [0xff, 0, 0, 0xff]);
     
     for Segment { a, b } in segments.iter() {
         draw_line(screen, a, b, [0xff, 0xff, 0, 0xff]);
     }
+
+    return screen.pixels.clone();
 }
 
 fn set_pixel(
@@ -143,7 +107,7 @@ fn set_pixel(
     p: Point,
     colour: [u8; 4],
 ) {
-    if p.x < 0 || p.x >= screen.width || p.y < 0 || p.y >= screen._height {
+    if p.x < 0 || p.x >= screen.width || p.y < 0 || p.y >= screen.height {
         return;
     }
     let result: Result<usize, _> = ((p.y * screen.width + p.x) * 4).try_into();
