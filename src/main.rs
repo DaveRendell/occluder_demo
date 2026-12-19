@@ -22,16 +22,20 @@ fn main() {
         .load_texture_from_image(&thread, &image)
         .unwrap();
     
-    while !rl.window_should_close() {
-        let pixels = renderer::render((rl.get_mouse_x() / 4).try_into().unwrap(), (rl.get_mouse_y() / 4).try_into().unwrap());
+    let scene = renderer::init_scene();
+    let mut screen = Screen::new(256, 144);
 
-        texture.update_texture(&pixels).unwrap();
+    while !rl.window_should_close() {
+        renderer::render(&mut screen, &scene, (rl.get_mouse_x() / 4).try_into().unwrap(), (rl.get_mouse_y() / 4).try_into().unwrap());
+
+        texture.update_texture(&screen.pixels).unwrap();
 
         let mut d = rl.begin_drawing(&thread);
         d.clear_background(Color::BLACK);
         d.draw_texture_ex(
             &texture, Vector2::zero(), 0.0, 4.0, Color::WHITE);
         d.draw_fps(10, 10);
+        d.draw_text(&d.get_frame_time().to_string(), 10, 28, 20, Color::WHITE);
     }
 }
 

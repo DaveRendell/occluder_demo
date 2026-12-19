@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Occluder Demo</title>
+  <script type="module" crossorigin src="/occluder_demo/assets/index-D3eCOfd7.js"></script>
+  <link rel="stylesheet" crossorigin href="/occluder_demo/assets/index-m4TF6jmB.css">
+</head>
+
+<body>
+    <h1>Occluder Demo</h1>
+    <canvas id="game_screen" width="256" height="144"></canvas>
+    <p>
+        A little demo of 2d occlusion. Made as an excuse to learn a little
+        2d geometry, play about with software renderers, and try out working with 
+        Rust and Web Assembly. Try moving your mouse over the screen to see
+        shadows get cast by the scenery.
+    </p>
+    <p>
+        The renderer can be run either as part of a native application drawing
+        to the screen using Raylib, or compiled to Web Assembly and drawn to a
+        HTML canvas (what you're looking at now). Take a look at the source 
+        <a href="https://github.com/DaveRendell/occluder_demo">here</a>.
+    </p>
+    <p>
+        The lightng logic supports two type of occluding objects: line segments
+        and axis aligned rectangles, but adding others should be straightforward.
+    </p>
+
+</body>
+
+</html>

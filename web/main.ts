@@ -1,31 +1,47 @@
-import init, { get_pixels } from "./pkg/occluder_test.js";
+import init, { render_frame, init_game, frame_buffer_pointer, Game } from "./pkg/occluder_test.js";
 
-await init();
+const { memory } = await init();
 
 let x = 0;
 let y = 0;
 let game_screen: HTMLCanvasElement = document.querySelector("#game_screen")!;
+const ctx = game_screen.getContext("2d")!;
 
-game_screen.addEventListener("mousemove", (e) => {
+game_screen.addEventListener("pointermove", (e) => {
     const rect = game_screen.getBoundingClientRect();
 
     x = (e.clientX - rect.left) * (game_screen.width / rect.width);
     y = (e.clientY - rect.top) * (game_screen.height / rect.height);
 })
-const render = () => {
-    const ctx = game_screen.getContext("2d")!;
 
-    const pixels = get_pixels(x, y);
+let game = init_game();
 
-    const imageData = new ImageData(
-        new Uint8ClampedArray(pixels),
-        256,
-        144
+let width = 256;
+let height = 144;
+let size = width * height * 4;
+
+
+function createImageData(game: Game): ImageData {
+    let pointer = frame_buffer_pointer(game);
+    const frame_buffer = new Uint8ClampedArray(
+        memory.buffer,
+        pointer,
+        size,
     );
+    return new ImageData(frame_buffer, width, height);
+}
+
+let imageData = createImageData(game);
+
+const render = () => {
+    render_frame(game, x, y);
+
+    if (imageData.data.buffer !== memory.buffer) {
+        imageData = createImageData(game);
+    }
     
-    ctx.fillStyle = "black";
-    ctx.fillRect(0, 0, 256, 144);
     ctx.putImageData(imageData, 0, 0);
     requestAnimationFrame(render);
-}
+};
+
 requestAnimationFrame(render);

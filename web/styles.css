@@ -1,7 +1,12 @@
+body {
+    max-width: 800px;
+}
+
 #game_screen {
     background-color: black;
-    scale: 2;
+    width: 512px;
+    height: 288px;
     display: block;
     margin: 0 auto;
-    margin-top: 144px;
+    image-rendering: pixelated;
 }
